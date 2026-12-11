@@ -40,10 +40,7 @@ export async function declareExperimentalWebMcpTool<const InputSchema extends ob
   // SSR may not have a document yet, so we abort before checking it.
   if (typeof ngServerMode !== 'undefined' && ngServerMode) return;
 
-  // modelContext was moved from `navigator` to `document` in the spec, but we check both for compatibility with different environments.
-  const modelContext =
-    (globalThis.document as {modelContext?: ModelContext}).modelContext ??
-    (globalThis.navigator as unknown as {modelContext?: ModelContext}).modelContext;
+  const modelContext = getModelContext();
 
   // Verify WebMCP is supported in this client. The typeof check guards against
   // DOM clobbering (e.g. <form id="modelContext">), which would produce a truthy
@@ -93,4 +90,13 @@ export async function declareExperimentalWebMcpTool<const InputSchema extends ob
     }
     throw error;
   }
+}
+
+/** Returns the `ModelContext` of the current document, if any. */
+export function getModelContext(): ModelContext | undefined {
+  // modelContext was moved from `navigator` to `document` in the spec, but we check both for compatibility with different environments.
+  return (
+    (globalThis.document as {modelContext?: ModelContext} | undefined)?.modelContext ??
+    (globalThis.navigator as unknown as {modelContext?: ModelContext} | undefined)?.modelContext
+  );
 }

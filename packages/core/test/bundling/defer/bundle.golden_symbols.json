@@ -742,6 +742,7 @@
       "viewShouldHaveReactiveConsumer",
       "walkProviderTree",
       "wasLastNodeCreated",
+      "webMcpBootstrapImpl",
       "writeDirectClass",
       "writeDirectStyle",
       "writeToDirectiveInput"

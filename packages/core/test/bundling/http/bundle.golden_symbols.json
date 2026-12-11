@@ -809,6 +809,7 @@
       "viewShouldHaveReactiveConsumer",
       "walkProviderTree",
       "wasLastNodeCreated",
+      "webMcpBootstrapImpl",
       "withInterceptors",
       "writeDirectClass",
       "writeDirectStyle",

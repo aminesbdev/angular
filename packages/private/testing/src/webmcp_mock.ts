@@ -13,7 +13,7 @@ import type {ModelContextTool, ModelContext} from '@angular/core/third_party/web
  */
 export class ModelContextMock implements Pick<
   ModelContext,
-  'registerTool' | 'getTools' | 'executeTool'
+  'registerTool' | 'getTools' | 'executeTool' | 'waitForToolsUntil'
 > {
   private readonly tools = new Map<
     string,
@@ -21,6 +21,19 @@ export class ModelContextMock implements Pick<
       execute: (inputObject: never, options: any) => unknown;
     }
   >();
+
+  private pendingToolReadinessCount = 0;
+
+  /** Whether agents can read the tools, i.e. no `waitForToolsUntil` promise is pending. */
+  get toolsReady(): boolean {
+    return this.pendingToolReadinessCount === 0;
+  }
+
+  waitForToolsUntil(promise: Promise<any>): void {
+    this.pendingToolReadinessCount++;
+    const release = () => void this.pendingToolReadinessCount--;
+    promise.then(release, release);
+  }
 
   async registerTool<
     const TInputSchema extends object = object,

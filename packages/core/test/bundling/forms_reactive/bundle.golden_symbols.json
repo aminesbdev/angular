@@ -1031,6 +1031,7 @@
       "viewShouldHaveReactiveConsumer",
       "walkProviderTree",
       "wasLastNodeCreated",
+      "webMcpBootstrapImpl",
       "wrapInStaticStylingKey",
       "wrapListener",
       "writeDirectClass",

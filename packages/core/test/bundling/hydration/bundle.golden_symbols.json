@@ -1117,6 +1117,7 @@
       "viewportTriggers",
       "walkProviderTree",
       "wasLastNodeCreated",
+      "webMcpBootstrapImpl",
       "whenStableWithTimeout",
       "withDomHydration",
       "withEventReplay",

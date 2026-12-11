@@ -860,6 +860,7 @@
       "visitDslNode",
       "walkProviderTree",
       "wasLastNodeCreated",
+      "webMcpBootstrapImpl",
       "writeDirectClass",
       "writeDirectStyle",
       "writeToDirectiveInput"

@@ -152,6 +152,9 @@ export function bootstrap<M>(
     return _callAndReportToErrorHandler(exceptionHandler, ngZone, envInjector, () => {
       const pendingTasks = envInjector.get(PendingTasksInternal);
       const taskId = pendingTasks.add();
+      // Runs while `taskId` keeps the application unstable, so that the implementation
+      // can wait for the application to become stable after bootstrap.
+      webMcpBootstrapImpl?.(envInjector.get(ApplicationRef));
       const initStatus = envInjector.get(ApplicationInitStatus);
 
       if (isApplicationBootstrapConfig(config)) {
@@ -197,6 +200,19 @@ let moduleBootstrapImpl: undefined | typeof _moduleDoBootstrap;
  */
 export function setModuleBootstrapImpl() {
   moduleBootstrapImpl = _moduleDoBootstrap;
+}
+
+/**
+ * Having a separate symbol for the WebMCP bootstrap implementation allows us to
+ * tree shake it in applications which don't provide WebMCP tools.
+ */
+let webMcpBootstrapImpl: undefined | ((appRef: ApplicationRef) => void);
+
+/**
+ * Set the implementation which runs for WebMCP when an application bootstraps.
+ */
+export function setWebMcpBootstrapImpl(impl: (appRef: ApplicationRef) => void) {
+  webMcpBootstrapImpl = impl;
 }
 
 function _moduleDoBootstrap(

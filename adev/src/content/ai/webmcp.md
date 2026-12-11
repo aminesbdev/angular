@@ -150,6 +150,8 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+When the page loads, the tools of the initial route are only registered once the router renders that route, which can take a while after slow app initializers or `canMatch` guards. So that AI agents don't read an incomplete list of tools in the meantime, Angular asks them to wait with [`waitForToolsUntil`](https://webmachinelearning.github.io/webmcp/#dom-modelcontext-waitfortoolsuntil) until those tools are registered. Tools of routes which aren't rendered stop holding agents once the application is stable.
+
 ## Provide tools within services
 
 For dynamic use cases, the [`declareExperimentalWebMcpTool`](api/core/declareExperimentalWebMcpTool) function registers a tool directly within an injection context and automatically unregisters it when that context is destroyed.
